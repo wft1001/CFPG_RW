@@ -3,7 +3,7 @@ import geopandas as gpd
 from shapely.geometry import Polygon, LineString, MultiPolygon, MultiLineString
 
 # ==========================================
-# Attack parameter configuration list , 42 attack variants
+# Attack parameter configuration list , 32 attack variants
 # ==========================================
 ATTACKS = [
     # ===== 0. RST attacks =====
@@ -38,41 +38,27 @@ ATTACKS = [
     # Vertex deletion: params = deletion ratio , 0~1
     {"name": "vertex_delete_10", "type": "vertex_delete", "params": 0.1},
     {"name": "vertex_delete_30", "type": "vertex_delete", "params": 0.3},
-    {"name": "vertex_delete_50", "type": "vertex_delete", "params": 0.5},
     # Vertex insertion: params = insertion ratio , midpoints of random edges
     {"name": "vertex_add_10", "type": "vertex_add", "params": 0.1},
     {"name": "vertex_add_30", "type": "vertex_add", "params": 0.3},
 
-    # ===== 3. Simplification attack , Douglas-Peucker =====
-    # params = tolerance , scale-dependent
-    {"name": "simplify_1", "type": "simplify", "params": 1.0},
-    {"name": "simplify_5", "type": "simplify", "params": 5.0},
+    # ===== 3. Cropping attacks =====
+    {"name": "cropping_center_50", "type": "cropping", "params": ('center', 0.5)},
+    {"name": "cropping_top_25",    "type": "cropping", "params": ('top', 0.25)},
+    {"name": "cropping_bottom_25", "type": "cropping", "params": ('bottom', 0.25)},
+    {"name": "cropping_left_25",   "type": "cropping", "params": ('left', 0.25)},
+    {"name": "cropping_right_25",  "type": "cropping", "params": ('right', 0.25)},
 
-    # ===== 4. Cropping attacks =====
-    {"name": "cropping_center_50",      "type": "cropping", "params": ('center', 0.5)},
-    {"name": "cropping_top_25",         "type": "cropping", "params": ('top', 0.25)},
-    {"name": "cropping_bottom_25",      "type": "cropping", "params": ('bottom', 0.25)},
-    {"name": "cropping_left_25",        "type": "cropping", "params": ('left', 0.25)},
-    {"name": "cropping_right_25",       "type": "cropping", "params": ('right', 0.25)},
-    {"name": "cropping_topleft_25",     "type": "cropping", "params": ('topleft', 0.25)},
-    {"name": "cropping_topright_25",    "type": "cropping", "params": ('topright', 0.25)},
-    {"name": "cropping_bottomleft_25",  "type": "cropping", "params": ('bottomleft', 0.25)},
-    {"name": "cropping_bottomright_25", "type": "cropping", "params": ('bottomright', 0.25)},
-
-    # ===== 5. Uniform noise attacks =====
+    # ===== 4. Uniform noise attacks =====
     # params = {"noise_level": float}
-    # Geographic reference: 1e-10 deg ≈ 0.00001 m, 1e-7 deg ≈ 0.01 m, 1e-6 deg ≈ 0.1 m, 1e-5 deg ≈ 1 m
-    {"name": "noise_1e-5",  "type": "noise", "params": {"noise_level": 1e-5}},
-    {"name": "noise_1e-6",  "type": "noise", "params": {"noise_level": 1e-6}},
+    # Geographic reference: 1e-10 deg ≈ 0.00001 m, 1e-7 deg ≈ 0.01 m
     {"name": "noise_1e-7",  "type": "noise", "params": {"noise_level": 1e-7}},
     {"name": "noise_1e-8",  "type": "noise", "params": {"noise_level": 1e-8}},
     {"name": "noise_1e-9",  "type": "noise", "params": {"noise_level": 1e-9}},
     {"name": "noise_1e-10", "type": "noise", "params": {"noise_level": 1e-10}},
 
-    # ===== 6. Gaussian noise attacks =====
+    # ===== 5. Gaussian noise attacks =====
     # params = {"noise_level": float}, noise_level is the standard deviation
-    {"name": "gaussian_noise_1e-5",  "type": "gaussian_noise", "params": {"noise_level": 1e-5}},
-    {"name": "gaussian_noise_1e-6",  "type": "gaussian_noise", "params": {"noise_level": 1e-6}},
     {"name": "gaussian_noise_1e-7",  "type": "gaussian_noise", "params": {"noise_level": 1e-7}},
     {"name": "gaussian_noise_1e-8",  "type": "gaussian_noise", "params": {"noise_level": 1e-8}},
     {"name": "gaussian_noise_1e-9",  "type": "gaussian_noise", "params": {"noise_level": 1e-9}},
