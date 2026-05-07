@@ -5,7 +5,6 @@ import os
 import shutil
 import geopandas as gpd
 from typing import List, Tuple
-from shapely.geometry import shape
 
 
 # ==========================================

@@ -2,9 +2,7 @@
 # Evaluation entry point: watermark consistency check + map coordinate comparison
 
 import os
-import sys
 from tqdm import tqdm
-import geopandas as gpd
 from typing import List, Dict
 
 from config import (
@@ -22,8 +20,6 @@ from utils.eval_utils import (
     format_geometry_stats
 )
 from utils.shp_utils import get_coords_from_geom
-from config import DEBUG
-
 
 # ==========================================
 # Path resolution helpers

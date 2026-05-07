@@ -13,7 +13,7 @@ from config import (
 )
 from utils.data_utils import (
     find_shp_files, read_shapefile, save_shapefile,
-    save_watermark_bits, reset_dir, save_watermark_with_metadata
+    reset_dir, save_watermark_with_metadata
 )
 from utils.shp_utils import get_coords_from_geom, reconstruct_geometry
 from utils.extract_utils import extract_geometry_watermark

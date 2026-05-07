@@ -8,7 +8,7 @@ from utils.watermark_utils import get_watermark_value, hash_to_group_index
 from utils.geom_utils import (
     compute_polar_coords, polar_to_cartesian,
     get_cell_big_index, get_cell_big_center,
-    get_cell_small_center, scale_offset_linear,
+    scale_offset_linear,
     get_cell_indices_from_polar, get_cell_small_center_fixed
 )
 from utils.geom_utils import should_embed_point, normalize_angle

@@ -5,11 +5,10 @@ from shapely.geometry import Polygon, LineString, MultiPolygon, MultiLineString
 import os
 from shapely.ops import orient
 
-from config import DEBUG
-
 
 def get_coords_from_geom(geom):
-    """Extract coordinate lists from a Shapely geometry object.
+    """
+    Extract coordinate lists from a Shapely geometry object.
 
     Returns a list of coordinate lists (one per part/ring).
     Polygons are orientation-normalized (counter-clockwise) and the
@@ -58,29 +57,19 @@ def reconstruct_geometry(coords_list, geom_type_str):
     if 'Polygon' in geom_type_str:
         parts = []
         for part_coords in coords_list:
-            if DEBUG:
-                print(f"Polygon part_coords: {part_coords}")
             if len(part_coords) > 0:
                 # ensure polygon is closed
                 if not np.array_equal(part_coords[0], part_coords[-1]):
                     fixed_coords = list(part_coords) + [part_coords[0]]
                 else:
                     fixed_coords = part_coords
-                if DEBUG:
-                    print(f"Fixed Polygon coords: {fixed_coords}")
                 parts.append(Polygon(fixed_coords))
-                if DEBUG:
-                    print(f"Created Polygon: {Polygon(fixed_coords)}")
         return MultiPolygon(parts) if geom_type_str == 'MultiPolygon' else parts[0]
 
     elif 'Line' in geom_type_str:
         parts = []
         for part_coords in coords_list:
-            if DEBUG:
-                print(f"LineString part_coords: {part_coords}")
             parts.append(LineString(part_coords))
-            if DEBUG:
-                print(f"Created LineString: {parts[coords_list.index(part_coords)]}")
         return MultiLineString(parts) if geom_type_str == 'MultiLineString' else parts[0]
 
     return None

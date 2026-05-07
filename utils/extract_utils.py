@@ -7,12 +7,10 @@ from typing import Tuple, Optional
 from utils.geom_utils import (
     compute_polar_coords, polar_to_cartesian,
     get_cell_big_index, get_cell_big_center,
-    get_cell_small_index, get_cell_small_center,
     should_embed_point, restore_offset_linear,
     get_cell_indices_from_polar, get_cell_small_center_fixed
 )
 from config import DEBUG
-from utils.geom_utils import normalize_angle
 from utils.watermark_utils import hash_to_group_index
 import logging
 
@@ -36,7 +34,7 @@ def extract_watermark(A: Tuple[float, float],
         3. Compute coarse-cell center (phi_big_center, rho_big_center).
         4. Read watermark: W = j_small * n_phi + i_small.
         5. Compute fine-cell center (phi_small_center, rho_small_center).
-        6. Restore the offset: phi_offset, rho_offset = restore_offset_linear(...).
+        6. Restore the offset: phi_offset, rho_offset = restore_offset_linear.
         7. Recover D: phi_D = phi_big_center + phi_offset; rho_D = rho_big_center + rho_offset.
         8. Convert (phi_D, rho_D) back to Cartesian coordinates.
 
@@ -91,14 +89,6 @@ def extract_watermark(A: Tuple[float, float],
     L_ref = np.linalg.norm(BC_vec)
 
     D_recovered = polar_to_cartesian(B, BA_vec, L_ref, phi_D, rho_D)
-
-    if DEBUG:
-        delta_x = D_recovered[0] - D_prime[0]
-        delta_y = D_recovered[1] - D_prime[1]
-        distance = math.sqrt(delta_x**2 + delta_y**2)
-        logging.debug(f"  D recovered: ({D_recovered[0]:.10e}, {D_recovered[1]:.10e})")
-        logging.debug(f"  displacement from D': dx={delta_x:.10e}, dy={delta_y:.10e}, dist={distance:.10e}")
-        logging.debug(f"{'-'*70}")
 
     return watermark_value, D_recovered, "Extraction successful"
 

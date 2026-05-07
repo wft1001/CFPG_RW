@@ -9,7 +9,7 @@
 
 import sys
 import os
-
+import batch_run
 script_dir = os.path.dirname(os.path.abspath(__file__))
 if script_dir not in sys.path:
     sys.path.insert(0, script_dir)
@@ -23,7 +23,7 @@ from embed_and_extract.embed import embed_all_shapefiles
 from embed_and_extract.extract import extract_all_shapefiles
 from embed_and_extract.eval import run_full_evaluation
 
-# ── Mode ─────────────────────────────────────────────────────────────────────
+#  Mode
 # 'embed'   - embed only
 # 'extract' - extract only
 # 'eval' - evaluate , no attack
@@ -31,11 +31,9 @@ from embed_and_extract.eval import run_full_evaluation
 sign = "all"
 
 # For 'all' mode: override data directory , set to None to use config.DATA_DIR
-# Example: BATCH_DATA_DIR = r"data\data_middle"
 BATCH_DATA_DIR = None
 
-
-# ── Runners ───────────────────────────────────────────────────────────────────
+# Runners 
 
 def run_embed():
     print("\n" + "=" * 60)
@@ -75,9 +73,7 @@ def run_batch():
     """Full batch evaluation with attacks via batch_run pipeline."""
     print("\n" + "=" * 60)
     print("Batch evaluation with attacks...")
-    import batch_run
 
-    # Inject --data-dir if BATCH_DATA_DIR is set
     if BATCH_DATA_DIR:
         saved_argv = sys.argv[:]
         sys.argv = [sys.argv[0], "--data-dir", BATCH_DATA_DIR]
@@ -90,8 +86,7 @@ def run_batch():
     print("Done: batch")
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
-
+# Main
 def main():
     print("\n" + "=" * 60)
     print(f"CFPG-RW Watermark System  |  mode: {sign}")
@@ -114,3 +109,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+{}

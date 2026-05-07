@@ -22,7 +22,6 @@ from utils.shp_utils import get_coords_from_geom, reconstruct_geometry
 
 ALGORITHM_NAME = 'proposed'
 
-
 def _init_wm_manager(watermark_bits: np.ndarray):
     """Inject given watermark bits into global WatermarkManager singleton."""
     mgr = _get_watermark_manager()

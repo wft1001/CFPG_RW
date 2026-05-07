@@ -88,7 +88,7 @@ def compare_watermark_sequences(original: List[int], recovered: List[int],
     Inputs:
         original: originalwatermark ()
         recovered: recoveredwatermark ()
-        sequence_name: （）
+        sequence_name:     
         
     Outputs:
         dict: {
@@ -147,16 +147,16 @@ def compare_watermark_sequences(original: List[int], recovered: List[int],
 
 def vote_watermark_by_group(watermark_records: List[Dict]) -> Dict:
     """
-    Function: groupvoting，recoveredoriginalwatermark
+    Function: groupvoting recoveredoriginalwatermark
     
     Method:
-        1. watermark group_idx（group）
+        1. watermark group_idx  group  
         2. groupvoting
-        3. voting（）watermark
+        3. voting    watermark
         4. votingconsistent
         
     Inputs:
-        watermark_records: watermark，：
+        watermark_records: watermark ：
             - point_idx: point index
             - group_idx: group
             - watermark_value: extractedwatermark
@@ -257,7 +257,7 @@ def print_voting_results(voting_results: Dict, title: str = "Hash-group voting r
     Function: voting
     """
     print("\n" + "=" * 80)
-    print(f"【{title}】")
+    print(f"{title}")
     print("=" * 80)
     
     group_votes = voting_results.get('group_votes', {})
@@ -265,10 +265,10 @@ def print_voting_results(voting_results: Dict, title: str = "Hash-group voting r
     total_groups = voting_results.get('total_groups', 0)
     inconsistency_count = voting_results.get('inconsistency_count', 0)
     
-    print(f"\n📊 Voting summary:")
-    print(f"  ✓ group: {total_groups}")
-    print(f"  ⚠️  votingconsistentgroup: {inconsistency_count}")
-    print(f"  ✏️  voting: {correction_count}")
+    print(f"\nVoting summary:")
+    print(f"group: {total_groups}")
+    print(f"votingconsistentgroup: {inconsistency_count}")
+    print(f"voting: {correction_count}")
     
     if inconsistency_count > 0:
         print(f"\nInconsistency details (first 10 shown):")
@@ -278,19 +278,19 @@ def print_voting_results(voting_results: Dict, title: str = "Hash-group voting r
         ]
         
         for gid, gv in inconsistent_groups[:10]:
-            print(f"\n  🔹 group {gid}")
+            print(f"\ngroup {gid}")
             print(f"     voting: {gv['votes']}")
             print(f"     : {gv['winner']}")
             print(f"     : {gv['confidence']*100:.1f}%")
             print(f"     : {gv['total_points']}")
     else:
-        print(f"\n✅ groupvotingconsistent，！")
+        print(f"\ngroupvotingconsistent ！")
     
     print("\n" + "=" * 80)
 
 
 # ==========================================
-# visualization, added
+# visualization
 # ==========================================
 
 def visualize_watermark_mismatch(A: Tuple[float, float],
@@ -310,17 +310,11 @@ def visualize_watermark_mismatch(A: Tuple[float, float],
     """
     Function: visualizationwatermarkextractedError
     
-    【】：
-        1. originalcoordinate
-        2. watermark（embedded）
-        3. extractedcoordinate
-        4. recoveredcoordinate
-    
     Inputs:
         A, B, C: 
         D_original: originalcoordinate
-        D_embedded: embeddedcoordinate（）
-        D_extracted: extractedcoordinate（D_embedded）
+        D_embedded: embeddedcoordinate
+        D_extracted: extractedcoordinate
         D_recovered: recoveredcoordinate
         watermark_embedded: embeddedwatermark
         watermark_extracted: extractedwatermark
@@ -328,7 +322,7 @@ def visualize_watermark_mismatch(A: Tuple[float, float],
         shp_file: ShapeFile
         geom_id: geometryID
         point_idx: point index
-        osm_id: OSM ID（）
+        osm_id: OSM ID
     """
     from utils.geom_utils import (
         compute_polar_coords, get_cell_big_index, get_cell_big_center,
@@ -336,7 +330,7 @@ def visualize_watermark_mismatch(A: Tuple[float, float],
     )
     
     print("\n" + "=" * 80)
-    print(f"🔍 watermarkextractedErrorvisualization")
+    print(f"watermarkextractedErrorvisualization")
     print("=" * 80)
     print(f": {shp_file}")
     print(f"geometryID: {geom_id}")
@@ -344,7 +338,7 @@ def visualize_watermark_mismatch(A: Tuple[float, float],
     if osm_id:
         print(f"OSM ID: {osm_id}")
     print(f"embeddedwatermark: {watermark_embedded}")
-    print(f"extractedwatermark: {watermark_extracted} ❌ mismatched")
+    print(f"extractedwatermark: {watermark_extracted} mismatched")
     print("=" * 80)
     
     # ===== 1. original =====
@@ -405,31 +399,26 @@ def visualize_watermark_mismatch(A: Tuple[float, float],
     print(f"  original: ({i_big_orig}, {j_big_orig})")
     print(f"  embedded: ({i_big_emb}, {j_big_emb})", end="")
     if (i_big_emb, j_big_emb) == (i_big_orig, j_big_orig):
-        print(" ✓ consistent")
+        print("consistent")
     else:
-        print(" ❌ consistent！")
+        print("consistent！")
     
     print(f"  extracted: ({i_big_ext}, {j_big_ext})", end="")
     if (i_big_ext, j_big_ext) == (i_big_orig, j_big_orig):
-        print(" ✓ consistent")
+        print("consistent")
     else:
-        print(" ❌ consistent！")
+        print("consistent！")
     
     print(f"  recovered: ({i_big_rec}, {j_big_rec})", end="")
     if (i_big_rec, j_big_rec) == (i_big_orig, j_big_orig):
-        print(" ✓ consistent")
+        print("consistent")
     else:
-        print(" ❌ consistent！")
+        print("consistent！")
     
     print("\nSmall-cell details")
     print(f"  original: ({i_small_orig}, {j_small_orig})")
     print(f"  (watermark{watermark_embedded}): ({i_small_target}, {j_small_target})")
     print(f"  embedded: ({i_small_emb}, {j_small_emb})", end="")
-    if (i_small_emb, j_small_emb) == (i_small_target, j_small_target):
-        print(" ✓ ")
-    else:
-        print(" ❌ ！")
-    
     print(f"  extracted: ({i_small_ext}, {j_small_ext})")
     print(f"  recovered: ({i_small_rec}, {j_small_rec})")
     
@@ -637,7 +626,6 @@ def parse_watermark_record(line: str) -> Optional[Dict]:
     try:
         parts = line.strip().split('|')
         
-        # 【fix 1】， >= 5 
         if len(parts) < 5:
             return None
         
@@ -651,8 +639,7 @@ def parse_watermark_record(line: str) -> Optional[Dict]:
         embedded_coord = (float(emb_parts[0]), float(emb_parts[1]))
         
         watermark_value = int(parts[4])
-        
-        # 
+     
         record = {
             'point_idx': point_idx,
             'part_idx': part_idx,
@@ -661,7 +648,6 @@ def parse_watermark_record(line: str) -> Optional[Dict]:
             'watermark_value': watermark_value
         }
         
-        # 【fix 2】added , 6: group_idx, 7: i_big,j_big
         if len(parts) >= 6:
             record['group_idx'] = int(parts[5])
             
@@ -686,7 +672,7 @@ def compare_watermark_by_point(embedded_records: List[Dict],
                               geom_id: int = -1,
                               osm_id: str = "") -> Dict:
     """
-    Function: point indexembeddedextractedwatermark（，visualization）
+    Function: point indexembeddedextractedwatermark visualization
     
     Additional features:
         - consistent
@@ -696,8 +682,8 @@ def compare_watermark_by_point(embedded_records: List[Dict],
     Inputs:
         embedded_records: embeddedwatermark
         extracted_records: extractedwatermark
-        geom_coords: geometrycoordinate（Error）
-        params: （visualization）
+        geom_coords: geometrycoordinate
+        params: visualization
         shp_file: ShapeFile
         geom_id: geometryID
         osm_id: OSM ID
@@ -766,8 +752,8 @@ def compare_watermark_by_point(embedded_records: List[Dict],
         if emb_rec['watermark_value'] == ext_rec['watermark_value']:
             matched += 1
         else:
-            # watermarkmismatched，visualization
-            print(f"\n❌ watermarkmismatched:")
+            # watermarkmismatched visualization
+            print(f"\nwatermarkmismatched:")
             print(f"    : {shp_file}")
             if osm_id:
                 print(f"    OSM ID: {osm_id}")
@@ -785,32 +771,6 @@ def compare_watermark_by_point(embedded_records: List[Dict],
                 'embedded': emb_rec,
                 'extracted': ext_rec
             })
-            
-            # ===== consistentvisualization =====
-            if params is not None and geom_coords is not None:
-                point_idx = key[0]
-                part_idx = key[1]
-                
-                # coordinate
-                if part_idx < len(geom_coords) and point_idx >= 3:
-                    part_coords = geom_coords[part_idx]
-                    if point_idx < len(part_coords):
-                        # A, B, C, Dcoordinate
-                        # ：embeddedcoordinate, extractedconsistent
-                        A_coord = emb_rec['embedded_coord'] if point_idx >= 3 else part_coords[point_idx - 3]
-                        B_coord = emb_rec['embedded_coord'] if point_idx >= 2 else part_coords[point_idx - 2]
-                        C_coord = emb_rec['embedded_coord'] if point_idx >= 1 else part_coords[point_idx - 1]
-                        
-                        # ，embeddedcoordinate
-                        # ：originalgeometrycoordinate3 + 
-                        if point_idx >= 3 and len(part_coords) > point_idx:
-                            # , embeddedcoordinate
-                            # embeddedcoordinate，
-                            # embeddedShapeFile
-                            
-                            # ，visualization
-                            # 
-                            pass
         
         # embedded
         offset_x = emb_rec['embedded_coord'][0] - emb_rec['original_coord'][0]
@@ -883,10 +843,10 @@ def read_watermark_file(file_path: str) -> List[Dict]:
     
     Supported formats:
         : point_idx|part_idx|original_x,original_y|embedded_x,embedded_y|watermark_value
-        : （extractedwatermark，coordinate）
+        : extractedwatermark coordinate  
     
     Outputs:
-        List[Dict]: watermark，point index、、coordinatewatermark
+        List[Dict]: watermark point index、、coordinatewatermark
     """
     if not os.path.exists(file_path):
         return []
@@ -902,11 +862,9 @@ def read_watermark_file(file_path: str) -> List[Dict]:
         if not lines:
             return []
         
-        # ：'|'，
         is_new_format = '|' in lines[0]
         
         if is_new_format:
-            # ：
             records = []
             for line in lines:
                 record = parse_watermark_record(line)
@@ -914,8 +872,6 @@ def read_watermark_file(file_path: str) -> List[Dict]:
                     records.append(record)
             return records
         else:
-            # ：，coordinate
-            # ，
             return []
         
     except Exception as e:
@@ -930,7 +886,7 @@ def compare_watermark_files(embedded_path: str,
                            geom_id: int = -1,
                            osm_id: str = "") -> Optional[Dict]:
     """
-    Function: watermark（，voting）
+    Function: watermark, voting
     
     Inputs:
         embedded_path: embeddedwatermark
@@ -941,31 +897,29 @@ def compare_watermark_files(embedded_path: str,
         osm_id: OSM ID
         
     Outputs:
-        Dict: statistics，：
+        Dict: statistics
             - statistics
-            - embedded_records: embeddedwatermark（voting）
-            - extracted_records: extractedwatermark（voting）
+            - embedded_records: embeddedwatermark
+            - extracted_records: extractedwatermark
             None
     """
-    # 
     embedded_records = read_watermark_file(embedded_path)
     extracted_records = read_watermark_file(extracted_path)
     
-    # ，None
     if not embedded_records and not extracted_records:
         return None
     
-    # , ，visualization
+    # visualization
     stats = compare_watermark_by_point(
         embedded_records, extracted_records,
-        geom_coords=None,  # geometrycoordinate，
+        geom_coords=None,  # geometrycoordinate 
         params=params,
         shp_file=shp_path,
         geom_id=geom_id,
         osm_id=osm_id
     )
     
-    # 【added】watermarkvoting
+    # watermarkvoting
     if stats is not None:
         stats['embedded_records'] = embedded_records
         stats['extracted_records'] = extracted_records
@@ -981,7 +935,6 @@ def calculate_coordinate_errors(coords1: List[Tuple[float, float]],
                                coords2: List[Tuple[float, float]]) -> Dict:
     """
     Function: coordinateerror
-    【fix】： errors.tolist() ， errors  list
     """
     if len(coords1) != len(coords2):
         print(f"  [Warning] coordinateconsistent: {len(coords1)} vs {len(coords2)}")
@@ -1016,7 +969,7 @@ def calculate_coordinate_errors(coords1: List[Tuple[float, float]],
         "median_error": float(np.median(errors_array)),
         "rmse": float(np.sqrt(np.mean(errors_array ** 2))),
         "std_error": float(np.std(errors_array)),
-        "errors": errors  # 【fix】 list， .tolist
+        "errors": errors 
     }
 
 
@@ -1029,7 +982,7 @@ def compare_geometry_coords(geom1, geom2) -> Dict:
         geom2: Shapelygeometry
         
     Outputs:
-        dict: statistics（errorstatistics）
+        dict: statistics
     """
     from utils.shp_utils import get_coords_from_geom
     
@@ -1089,11 +1042,11 @@ def aggregate_watermark_stats(stats_list: List[Dict]) -> Dict:
         return {
             "num_geometries": 0,
             "total_points": 0,
-            "total_geom_vertices": 0,       # added
-            "total_embedded_points": 0,     # added
-            "total_embedded_bits": 0,       # added
-            "embedding_rate": 0.0,          # added
-            "avg_bits_per_point": 0.0,      # added
+            "total_geom_vertices": 0,      
+            "total_embedded_points": 0,    
+            "total_embedded_bits": 0,       
+            "embedding_rate": 0.0,         
+            "avg_bits_per_point": 0.0,   
             "matched_points": 0,
             "mismatched_points": 0,
             "overall_accuracy": 0.0,
@@ -1108,7 +1061,6 @@ def aggregate_watermark_stats(stats_list: List[Dict]) -> Dict:
     
     overall_accuracy = matched_points / total_embedded_points if total_embedded_points > 0 else 0.0
     
-    # 【added】
     total_geom_vertices = sum(s.get("geom_total_vertices", 0) for s in stats_list)
     total_embedded_bits = total_embedded_points * 8  # watermark, 0-2558, bits
     
@@ -1212,19 +1164,14 @@ def aggregate_geometry_stats(stats_list: List[Dict]) -> Dict:
             "std_error": 0.0
         }
 
-
-# ==========================================
-# 
-# ==========================================
 def format_watermark_stats(stats: Dict, title: str = "watermarkstatistics") -> str:
-    """Function: watermarkstatistics（）"""
+    """Function: watermarkstatistics    """
     lines = []
     lines.append(f"\n{'=' * 70}")
     lines.append(title)
     lines.append('=' * 70)
     lines.append(f"  geometry: {stats.get('num_geometries', 0)}")
-    
-    # 【added】
+
     lines.append(f"\nCapacity Analysis")
     lines.append(f"  maptotal points(): {stats.get('total_geom_vertices', 0)}")
     lines.append(f"  embedded: {stats.get('total_embedded_points', stats.get('total_points', 0))}")

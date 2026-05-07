@@ -2,12 +2,11 @@
 # Watermark embedding entry point
 
 import os
-import sys
 from tqdm import tqdm
 import geopandas as gpd
 from utils.data_utils import get_watermark_txt_path
 from config import (
-    DATA_DIR, WATERMARK_PATH,
+    DATA_DIR, 
     DATA_WATERMARKED_DIR, WATERMARK_EMBEDDED_DIR, setup_logging,
     PARAMS, DEBUG
 )

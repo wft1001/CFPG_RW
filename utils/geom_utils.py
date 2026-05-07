@@ -5,9 +5,7 @@ import math
 import numpy as np
 from typing import Tuple, Optional
 from shapely.geometry import Polygon, LineString, MultiPolygon, MultiLineString
-from config import DEBUG, PARAMS
-import logging
-
+from config import PARAMS
 
 # ==========================================
 # Derived parameter computation , global normalized PDF
@@ -85,19 +83,6 @@ def compute_derived_params(params) -> None:
     params.rho_centers = (params.rho_edges[:-1] + params.rho_edges[1:]) / 2.0
     params.rho_widths = np.diff(params.rho_edges)
 
-    if DEBUG:
-        logging.debug("[Derived parameters computed]")
-        logging.debug(f"  N (fine cells): {params.N}")
-        logging.debug(f"  k (bits/vertex): {params.k}")
-        logging.debug(f"  num_phi_cells: {params.num_phi_cells}")
-        logging.debug(f"  delta_phi_big: {math.degrees(params.delta_phi_big):.4f} deg")
-        logging.debug(f"  delta_phi_small: {math.degrees(params.delta_phi_small):.4f} deg")
-        logging.debug(f"  num_rho_cells: {params.num_rho_cells}")
-        logging.debug(f"  rho range: [{params.rho_min:.6f}, {params.rho_max:.6f}]")
-        logging.debug(f"  rho_widths min/max: {params.rho_widths.min():.10f} / {params.rho_widths.max():.10f}")
-
-
-# Compute derived params at module import time
 compute_derived_params(PARAMS)
 
 
@@ -183,16 +168,6 @@ def compute_polar_coords(A: Tuple[float, float],
 
     rho = len_BD / len_BC
 
-    if DEBUG:
-        logging.debug("  ===== Polar coordinate conversion =====")
-        logging.debug(f"  A: ({A[0]:.16f}, {A[1]:.16f})")
-        logging.debug(f"  B: ({B[0]:.16f}, {B[1]:.16f})")
-        logging.debug(f"  C: ({C[0]:.16f}, {C[1]:.16f})")
-        logging.debug(f"  D: ({D[0]:.16f}, {D[1]:.16f})")
-        logging.debug(f"  |BA|={len_BA:.16f}, |BC|={len_BC:.16f}, |BD|={len_BD:.16f}")
-        logging.debug(f"  phi(BA)={math.degrees(phi_BA):.6f} deg, phi(BD)={math.degrees(phi_BD):.6f} deg")
-        logging.debug(f"  phi={math.degrees(phi):.6f} deg, rho={rho:.16f}")
-
     return phi, rho
 
 
@@ -236,12 +211,6 @@ def get_cell_big_index(phi: float, rho: float, params) -> Tuple[int, int]:
     j_big = np.searchsorted(params.rho_edges, rho, side='right') - 1
     j_big = max(0, min(j_big, params.num_rho_cells - 1))
 
-    if DEBUG:
-        logging.debug("  ===== Coarse cell index =====")
-        logging.debug(f"  phi={math.degrees(phi):.6f} deg, rho={rho:.10f}")
-        logging.debug(f"  i_big={i_big}, j_big={j_big}")
-        logging.debug(f"  rho range: [{params.rho_edges[j_big]:.10f}, {params.rho_edges[j_big+1]:.10f}]")
-
     return i_big, j_big
 
 
@@ -253,11 +222,6 @@ def get_cell_big_center(i_big: int, j_big: int, params) -> Tuple[float, float]:
     """
     phi_center = (i_big + 0.5) * params.delta_phi_big - math.pi
     rho_center = params.rho_centers[j_big]
-
-    if DEBUG:
-        logging.debug("  ===== Coarse cell center =====")
-        logging.debug(f"  (i_big={i_big}, j_big={j_big})")
-        logging.debug(f"  phi_center={math.degrees(phi_center):.6f} deg, rho_center={rho_center:.10f}")
 
     return phi_center, rho_center
 
@@ -276,11 +240,6 @@ def get_cell_small_index(phi: float, rho: float,
     delta_rho_small_local = delta_rho_big_local / params.n_rho
     rho_rel = rho - rho_big_min
     j_small = int(rho_rel / delta_rho_small_local)
-
-    if DEBUG:
-        logging.debug("  ===== Fine cell index =====")
-        logging.debug(f"  phi={math.degrees(phi):.6f} deg, rho={rho:.16f}")
-        logging.debug(f"  i_small={i_small}, j_small={j_small}")
 
     return i_small, j_small
 
@@ -304,11 +263,6 @@ def get_cell_small_center(i_small: int, j_small: int,
 
     rho_small_min = rho_big_min + j_small * (delta_rho_big_local / params.n_rho)
     rho_small_center = rho_small_min + 0.5 * (delta_rho_big_local / params.n_rho)
-
-    if DEBUG:
-        logging.debug("  ===== Fine cell center =====")
-        logging.debug(f"  (i_small={i_small}, j_small={j_small}), (i_big={i_big}, j_big={j_big})")
-        logging.debug(f"  phi={math.degrees(phi_small_center):.6f} deg, rho={rho_small_center:.10f}")
 
     return phi_small_center, rho_small_center
 
@@ -435,11 +389,6 @@ def get_cell_indices_from_polar(phi: float, rho: float, params) -> Tuple[int, in
     j_small = int(rho_rel / delta_rho_small_local)
     j_small = max(0, min(j_small, params.n_rho - 1))
 
-    if DEBUG:
-        logging.debug("  ===== get_cell_indices_from_polar =====")
-        logging.debug(f"  phi={math.degrees(phi):.4f} deg, rho={rho:.6f}")
-        logging.debug(f"  -> i_small={i_small}, j_small={j_small}, i_big={i_big}, j_big={j_big}")
-
     return i_small, j_small, i_big, j_big
 
 
@@ -469,10 +418,5 @@ def get_cell_small_center_fixed(i_small: int, j_small: int,
 
     rho_small_min = rho_big_min + j_small * (delta_rho_big_local / params.n_rho)
     rho_small_center = rho_small_min + 0.5 * (delta_rho_big_local / params.n_rho)
-
-    if DEBUG:
-        logging.debug("  ===== get_cell_small_center_fixed =====")
-        logging.debug(f"  (i_small={i_small}, j_small={j_small}), (i_big={i_big}, j_big={j_big})")
-        logging.debug(f"  phi={math.degrees(phi_small_center):.4f} deg, rho={rho_small_center:.6f}")
 
     return phi_small_center, rho_small_center
