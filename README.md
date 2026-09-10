@@ -2,7 +2,7 @@
 
 Reference implementation for the CFPG-RW reversible watermarking method on vector geographic data.
 
-- Code repository: https://github.com/wft1001/CFPG-RW
+- Code repository: https://github.com/wft1001/CFPG)_RW
 - License: MIT (see [LICENSE](LICENSE))
 
 ## What this repository contains
@@ -41,7 +41,7 @@ python batch_run.py --data-dir "data/data_middle/America/district/Washington"
 
 If your manuscript requires an explicit software availability statement, you can use:
 
-"Code availability: The implementation is publicly available at https://github.com/wft1001/CFPG-RW under the MIT License."
+"Code availability: The implementation is publicly available at https://github.com/wft1001/CFPG_RW under the MIT License."
 
 ## Distribution note
 
