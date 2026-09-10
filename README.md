@@ -2,7 +2,7 @@
 
 Reference implementation for the CFPG-RW reversible watermarking method on vector geographic data.
 
-- Code repository: https://github.com/wft1001/CFPG)_RW
+- Code repository: https://github.com/wft1001/CFPG_RW
 - License: MIT (see [LICENSE](LICENSE))
 
 ## What this repository contains
